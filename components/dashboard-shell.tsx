@@ -17,6 +17,7 @@ import {
   Bell,
   PanelLeftClose,
   PanelLeftOpen,
+  MessageCircle,
 } from "lucide-react";
 
 const navGroups = [
@@ -27,6 +28,7 @@ const navGroups = [
       { label: "Knowledge Base", href: "/knowledge", icon: BookOpen },
       { label: "Conversations", href: "/conversations", icon: Headphones },
       { label: "Tickets", href: "/tickets", icon: Ticket },
+      { label: "Customer Chat", href: "/chat", icon: MessageCircle },
     ],
   },
 ];
@@ -40,7 +42,7 @@ export default function DashboardShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
 
-  // Customer chat routes should not use the admin dashboard layout.
+  // Keep customer chat independent of the admin dashboard shell.
   const isChatRoute = pathname === "/chat" || pathname.startsWith("/chat/");
 
   if (isChatRoute) {
