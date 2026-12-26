@@ -40,6 +40,13 @@ export default function DashboardShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
 
+  // Customer chat routes should not use the admin dashboard layout.
+  const isChatRoute = pathname === "/chat" || pathname.startsWith("/chat/");
+
+  if (isChatRoute) {
+    return <>{children}</>;
+  }
+
   const currentPage =
     navGroups
       .flatMap((group) => group.items)
